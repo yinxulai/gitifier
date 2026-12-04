@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/*
+ * 最小设计 token。刻意只有「表层色 + 文字 + 边框 + 强调色」四组，
+ * 复杂状态全部由这几组派生，避免长出一套自绘设计系统。
+ *
+ * 用 CSS 变量而不是 dark: variant：变量在 :root 上被覆盖，
+ * 所有 Tailwind 工具类自动跟随系统明暗，组件里不用写两套类名。
+ */
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+
+  --radius-panel: 10px;
+  --radius-item: 8px;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f7;
+  --color-surface-hover: #ececf0;
+  --color-fg: #1d1d1f;
+  --color-fg-muted: #6e6e73;
+  --color-fg-subtle: #9a9aa0;
+  --color-border: #e2e2e6;
+  --color-accent: #0a84ff;
+  --color-accent-soft: #e6f0ff;
+  --color-danger: #d70015;
+  --color-success: #1c8a3c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #1c1c1e;
+    --color-surface-muted: #242427;
+    --color-surface-hover: #2c2c30;
+    --color-fg: #f5f5f7;
+    --color-fg-muted: #a1a1a8;
+    --color-fg-subtle: #6e6e76;
+    --color-border: #333338;
+    --color-accent: #0a84ff;
+    --color-accent-soft: #10233c;
+    --color-danger: #ff453a;
+    --color-success: #32d74b;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* 面板是浮层，不要有文本选中拖拽的杂音 */
+  user-select: none;
+}
+
+/* 标题栏拖拽区 */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg-subtle);
+  background-clip: content-box;
+}

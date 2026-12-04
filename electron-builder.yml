@@ -1,0 +1,49 @@
+appId: com.gitifier.app
+productName: Gitifier
+copyright: MIT
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**
+  - package.json
+
+# 运行时图标（托盘）走 app.isPackaged 分支的 process.resourcesPath/resources
+extraResources:
+  - from: resources
+    to: resources
+
+asar: true
+# 不做签名 / 公证（v1 明确不签）
+forceCodeSigning: false
+publish: null
+
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.developer-tools
+  icon: build/icon.png
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+
+linux:
+  target:
+    - AppImage
+  category: Development
+  icon: build/icon.png
